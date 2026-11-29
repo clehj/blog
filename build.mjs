@@ -24,9 +24,9 @@ const SITE = {
 
 const CONTACTS = [
   { label: 'QQ', value: '2042704057', url: 'https://wpa.qq.com/msgrd?v=3&uin=2042704057&site=qq&menu=yes' },
-  { label: 'B 站', value: '【填你的B站主页】', url: '' },
+  { label: 'B 站', value: 'space.bilibili.com/1395290588', url: 'https://space.bilibili.com/1395290588' },
   { label: 'GitHub', value: 'github.com/clehj', url: 'https://github.com/clehj' },
-  { label: '邮箱', value: '2042704057@qq.com', url: 'mailto:2042704057@qq.com' },
+  { label: '邮箱', value: 'clehj@qq.com', url: 'mailto:clehj@qq.com' },
 ];
 
 const GITHUB_USER = 'clehj';
