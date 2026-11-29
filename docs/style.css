@@ -1,0 +1,34 @@
+:root{color-scheme:light dark;--fg:#222;--muted:#777;--bg:#fff;--line:#e5e5e5;--code:#f6f6f6;--link:#2563eb}
+@media (prefers-color-scheme:dark){:root{--fg:#ddd;--muted:#888;--bg:#141414;--line:#2a2a2a;--code:#1d1d1d;--link:#7aa2f7}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:42rem;margin:0 auto;padding:3.5rem 1.25rem 5rem}
+header.site{display:flex;align-items:baseline;gap:.75rem;margin-bottom:3rem}
+header.site a.home{font-size:1.05rem;font-weight:600;color:var(--fg);text-decoration:none}
+header.site span.sub{color:var(--muted);font-size:.85rem}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:1.6rem;line-height:1.35;margin:0 0 1.5rem}
+h2{font-size:1.2rem;margin:2.5rem 0 .75rem}
+h3{font-size:1.05rem;margin:1.75rem 0 .5rem}
+p{margin:.9rem 0}
+ul,ol{padding-left:1.4rem}
+li{margin:.3rem 0}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+blockquote{margin:1.25rem 0;padding:.25rem 1rem;border-left:3px solid var(--line);color:var(--muted)}
+code{font:.88em/1.5 ui-monospace,SFMono-Regular,"JetBrains Mono",Consolas,monospace;background:var(--code);padding:.15em .35em;border-radius:4px}
+pre{background:var(--code);padding:1rem;border-radius:8px;overflow-x:auto;margin:1.25rem 0}
+pre code{background:none;padding:0;font-size:.85rem;line-height:1.6}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left}
+img{max-width:100%;height:auto;border-radius:6px}
+.meta{color:var(--muted);font-size:.82rem;margin:0 0 2rem}
+.tags a,.tags span{display:inline-block;margin-right:.5rem;color:var(--muted);font-size:.78rem}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:1.05rem 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list .title{font-size:1.05rem;color:var(--fg);font-weight:500}
+.list .date{color:var(--muted);font-size:.78rem;margin-left:.5rem;font-weight:400}
+.list .excerpt{color:var(--muted);font-size:.88rem;margin:.35rem 0 0}
+footer.site{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
