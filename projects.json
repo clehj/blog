@@ -1,0 +1,22 @@
+{
+  "VBDI": {
+    "category": "桌面应用",
+    "desc": "Windows 桌面视频播放器。PySide6 做界面，libmpv 做内核，常见格式和字幕都能直接放。",
+    "tags": ["Python", "PySide6", "播放器"]
+  },
+  "BCacheTranslation": {
+    "category": "工具",
+    "desc": "B 站客户端缓存提取工具。扫描缓存目录，自动配对音视频分片，转成普通 MP4。",
+    "tags": ["Python", "B站", "转码"]
+  },
+  "CharExtractor": {
+    "category": "工具",
+    "desc": "歌词 / 字符图片生成器。按行或按字提取，支持中日英混排，最高 4x 高清导出。",
+    "tags": ["Python", "图片生成"]
+  },
+  "fantasy": {
+    "category": "Minecraft",
+    "desc": "Minecraft 1.12.2 Forge 的 Mod 开发框架。加个 @AutoRegister 注解，方块、物品注册和模型绑定全自动。",
+    "tags": ["Java", "Forge", "1.12.2"]
+  }
+}

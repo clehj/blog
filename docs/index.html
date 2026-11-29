@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>clehj</title>
+<title>clehj · 项目 · 文章 · 联系</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,30 +11,43 @@
 <header class="site">
   <a class="home" href="./">clehj</a>
   <span class="sub">项目 · 文章 · 联系</span>
+  <span class="spacer"></span>
+  <a class="sub" href="projects.html">全部项目</a>
 </header>
+<p class="intro">写代码、做工具、偶尔折腾 Minecraft 和服务器的普通人。下面是我做过的东西。</p>
+
 <h2 class="sec">项目</h2>
-<ul class="list">
-<li>
-  <a class="title" href="https://github.com/clehj/VBDI">VBDI</a>
-  <p class="desc">Windows 桌面视频播放器，PySide6 + libmpv 内核，支持常见格式与字幕。</p>
-  <p class="desc"><span class="badge">Python</span><span class="badge">桌面应用</span></p>
+<ul class="grid">
+<li class="card">
+  <a class="name" href="https://github.com/clehj/VBDI">VBDI</a>
+  <p class="desc">Windows 桌面视频播放器。PySide6 做界面，libmpv 做内核，常见格式和字幕都能直接放。</p>
+  <div class="tags"><span class="badge">Python</span><span class="badge">PySide6</span><span class="badge">播放器</span></div>
 </li>
-<li>
-  <a class="title" href="https://github.com/clehj/BCacheTranslation">BCacheTranslation</a>
-  <p class="desc">B 站客户端缓存提取工具。扫描缓存目录，自动配对音视频分片并转成普通 MP4。</p>
-  <p class="desc"><span class="badge">Python</span><span class="badge">图形界面</span></p>
+<li class="card">
+  <a class="name" href="https://github.com/clehj/BCacheTranslation">BCacheTranslation</a>
+  <p class="desc">B 站客户端缓存提取工具。扫描缓存目录，自动配对音视频分片，转成普通 MP4。</p>
+  <div class="tags"><span class="badge">Python</span><span class="badge">B站</span><span class="badge">转码</span></div>
 </li>
-<li>
-  <a class="title" href="https://github.com/clehj/CharExtractor">CharExtractor</a>
-  <p class="desc">歌词 / 字符图片生成器。从文本按行或按字提取，生成 1x~4x 高清 PNG，中日英混排都能用。</p>
-  <p class="desc"><span class="badge">Python</span><span class="badge">工具</span></p>
+<li class="card">
+  <a class="name" href="https://github.com/clehj/CharExtractor">CharExtractor</a>
+  <p class="desc">歌词 / 字符图片生成器。按行或按字提取，支持中日英混排，最高 4x 高清导出。</p>
+  <div class="tags"><span class="badge">Python</span><span class="badge">图片生成</span></div>
 </li>
-<li>
-  <a class="title" href="https://github.com/clehj/fantasy">fantasy</a>
-  <p class="desc">Minecraft 1.12.2 Forge 的 Mod 开发框架，靠 @AutoRegister 注解自动完成方块、物品注册和模型绑定。</p>
-  <p class="desc"><span class="badge">Java</span><span class="badge">Minecraft Mod</span></p>
+<li class="card">
+  <a class="name" href="https://github.com/clehj/fantasy">fantasy</a>
+  <p class="desc">Minecraft 1.12.2 Forge 的 Mod 开发框架。加个 @AutoRegister 注解，方块、物品注册和模型绑定全自动。</p>
+  <div class="tags"><span class="badge">Java</span><span class="badge">Forge</span><span class="badge">1.12.2</span></div>
 </li>
 </ul>
+
+<h2 class="sec">文章</h2>
+<ul class="list">
+<li>
+  <a class="title" href="./posts/about.html">关于这个博客</a><span class="date">2026-11-29</span>
+  <p class="desc">这里放我自己写过、踩过、做过的东西。 不追热点，不写“10 个必知技巧”，只记录那些 我自己以后可能会再查一遍 的东西：一个命令为什么这么写、一个报错为什么会出现、一个东西为什么最后做成了那样。 文章…</p>
+</li>
+</ul>
+
 <h2 class="sec">联系</h2>
 <ul class="contacts">
 <li><span class="label">QQ</span><a href="https://wpa.qq.com/msgrd?v=3&amp;uin=2042704057&amp;site=qq&amp;menu=yes">2042704057</a></li>
@@ -42,14 +55,8 @@
 <li><span class="label">GitHub</span><a href="https://github.com/clehj">github.com/clehj</a></li>
 <li><span class="label">邮箱</span><a href="mailto:2042704057@qq.com">2042704057@qq.com</a></li>
 </ul>
-<h2 class="sec">文章</h2>
-<ul class="list">
-<li>
-  <a class="title" href="./posts/about.html">关于这个博客</a><span class="date">2026-11-29</span>
-  <p class="desc">这里放我自己写过、踩过、做过的东西。 不追热点，不写“10 个必知技巧”，只记录那些 我自己以后可能会再查一遍 的东西：一个命令为什么这么写、一个报错为什么会出现、一个东西为什么最…</p>
-</li>
-</ul>
 <footer class="site">clehj · 用 Markdown 写的，没有花里胡哨的东西</footer>
 </div>
+
 </body>
 </html>
