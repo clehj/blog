@@ -1,5 +1,5 @@
-// 极简静态博客生成器：读 posts/*.md → 生成 dist/ 下的静态网页
-// 用法：node build.mjs      （或双击 build.bat）
+// 极简静态站点生成器：读 posts/*.md → 生成 docs/ 下的静态网页
+// 用法：node build.mjs （或双击 build.bat / 发布.bat）
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,13 +7,49 @@ import { marked } from 'marked';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 const POSTS_DIR = path.join(ROOT, 'posts');
-const DIST = path.join(ROOT, 'docs'); // GitHub Pages 支持从 /docs 目录发布
+const DIST = path.join(ROOT, 'docs');
 
+// ======= 改这里：站点信息 =======
 const SITE = {
-  title: '我的博客',
-  subtitle: '记录踩过的坑和做过的东西',
+  title: 'clehj',
+  subtitle: '项目 · 文章 · 联系',
   author: 'clehj',
 };
+
+const CONTACTS = [
+  { label: 'QQ', value: '2042704057', url: 'https://wpa.qq.com/msgrd?v=3&uin=2042704057&site=qq&menu=yes' },
+  { label: 'B 站', value: '【填你的B站主页】', url: '' },
+  { label: 'GitHub', value: 'github.com/clehj', url: 'https://github.com/clehj' },
+  { label: '邮箱', value: '2042704057@qq.com', url: 'mailto:2042704057@qq.com' },
+];
+
+// ======= 改这里：项目列表 =======
+const PROJECTS = [
+  {
+    name: 'VBDI',
+    desc: 'Windows 桌面视频播放器，PySide6 + libmpv 内核，支持常见格式与字幕。',
+    tags: ['Python', '桌面应用'],
+    url: 'https://github.com/clehj/VBDI',
+  },
+  {
+    name: 'BCacheTranslation',
+    desc: 'B 站客户端缓存提取工具。扫描缓存目录，自动配对音视频分片并转成普通 MP4。',
+    tags: ['Python', '图形界面'],
+    url: 'https://github.com/clehj/BCacheTranslation',
+  },
+  {
+    name: 'CharExtractor',
+    desc: '歌词 / 字符图片生成器。从文本按行或按字提取，生成 1x~4x 高清 PNG，中日英混排都能用。',
+    tags: ['Python', '工具'],
+    url: 'https://github.com/clehj/CharExtractor',
+  },
+  {
+    name: 'fantasy',
+    desc: 'Minecraft 1.12.2 Forge 的 Mod 开发框架，靠 @AutoRegister 注解自动完成方块、物品注册和模型绑定。',
+    tags: ['Java', 'Minecraft Mod'],
+    url: 'https://github.com/clehj/fantasy',
+  },
+];
 
 marked.setOptions({ gfm: true, breaks: false });
 
@@ -69,18 +105,20 @@ if (fs.existsSync(POSTS_DIR)) {
 }
 posts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
-const CSS = `:root{color-scheme:light dark;--fg:#222;--muted:#777;--bg:#fff;--line:#e5e5e5;--code:#f6f6f6;--link:#2563eb}
-@media (prefers-color-scheme:dark){:root{--fg:#ddd;--muted:#888;--bg:#141414;--line:#2a2a2a;--code:#1d1d1d;--link:#7aa2f7}}
+const CSS = `:root{color-scheme:light dark;--fg:#222;--muted:#777;--bg:#fff;--line:#e6e6e6;--code:#f6f6f6;--link:#2563eb;--hover:#fafafa}
+@media (prefers-color-scheme:dark){:root{--fg:#ddd;--muted:#8a8a8a;--bg:#141414;--line:#2a2a2a;--code:#1d1d1d;--link:#7aa2f7;--hover:#191919}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 .wrap{max-width:42rem;margin:0 auto;padding:3.5rem 1.25rem 5rem}
-header.site{display:flex;align-items:baseline;gap:.75rem;margin-bottom:3rem}
+header.site{display:flex;align-items:baseline;gap:.75rem;margin-bottom:2.5rem}
 header.site a.home{font-size:1.05rem;font-weight:600;color:var(--fg);text-decoration:none}
 header.site span.sub{color:var(--muted);font-size:.85rem}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 h1{font-size:1.6rem;line-height:1.35;margin:0 0 1.5rem}
+h2.sec{font-size:.85rem;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:2.75rem 0 .75rem}
+h2.sec:first-of-type{margin-top:0}
 h2{font-size:1.2rem;margin:2.5rem 0 .75rem}
 h3{font-size:1.05rem;margin:1.75rem 0 .5rem}
 p{margin:.9rem 0}
@@ -95,13 +133,17 @@ table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:.92rem}
 th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left}
 img{max-width:100%;height:auto;border-radius:6px}
 .meta{color:var(--muted);font-size:.82rem;margin:0 0 2rem}
-.tags a,.tags span{display:inline-block;margin-right:.5rem;color:var(--muted);font-size:.78rem}
+.tags span{display:inline-block;margin-right:.5rem;color:var(--muted);font-size:.76rem}
 .list{list-style:none;padding:0;margin:0}
-.list li{padding:1.05rem 0;border-bottom:1px solid var(--line)}
+.list li{padding:.9rem 0;border-bottom:1px solid var(--line)}
 .list li:last-child{border-bottom:0}
-.list .title{font-size:1.05rem;color:var(--fg);font-weight:500}
-.list .date{color:var(--muted);font-size:.78rem;margin-left:.5rem;font-weight:400}
-.list .excerpt{color:var(--muted);font-size:.88rem;margin:.35rem 0 0}
+.list .title{font-size:1rem;color:var(--fg);font-weight:500}
+.list .date{color:var(--muted);font-size:.76rem;margin-left:.5rem;font-weight:400}
+.list .desc{color:var(--muted);font-size:.88rem;margin:.3rem 0 0}
+.badge{display:inline-block;margin-right:.4rem;padding:.05rem .45rem;border:1px solid var(--line);border-radius:4px;color:var(--muted);font-size:.72rem;line-height:1.6}
+.contacts{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem 1.75rem}
+.contacts li{font-size:.9rem}
+.contacts .label{color:var(--muted);margin-right:.4rem;font-size:.78rem}
 footer.site{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
 `;
 
@@ -131,15 +173,36 @@ fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'posts'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'style.css'), CSS, 'utf8');
 
-const items = posts.map((p) => `<li>
+const projectItems = PROJECTS.map((p) => `<li>
+  <a class="title" href="${esc(p.url)}">${esc(p.name)}</a>
+  <p class="desc">${esc(p.desc)}</p>
+  <p class="desc">${p.tags.map((t) => `<span class="badge">${esc(t)}</span>`).join('')}</p>
+</li>`).join('\n');
+
+const contactItems = CONTACTS.map((c) => `<li><span class="label">${esc(c.label)}</span>${
+  c.url ? `<a href="${esc(c.url)}">${esc(c.value)}</a>` : esc(c.value)
+}</li>`).join('\n');
+
+const postItems = posts.map((p) => `<li>
   <a class="title" href="./posts/${p.slug}.html">${esc(p.title)}</a><span class="date">${esc(p.date)}</span>
-  <p class="excerpt">${esc(p.excerpt)}</p>
+  <p class="desc">${esc(p.excerpt)}</p>
 </li>`).join('\n');
 
 fs.writeFileSync(path.join(DIST, 'index.html'), page({
   title: SITE.title,
   isHome: true,
-  content: `<ul class="list">\n${items || '<li>还没有文章</li>'}\n</ul>`,
+  content: `<h2 class="sec">项目</h2>
+<ul class="list">
+${projectItems || '<li>暂无</li>'}
+</ul>
+<h2 class="sec">联系</h2>
+<ul class="contacts">
+${contactItems}
+</ul>
+<h2 class="sec">文章</h2>
+<ul class="list">
+${postItems || '<li><span class="desc">还没写，以后会有的。</span></li>'}
+</ul>`,
 }), 'utf8');
 
 for (const p of posts) {
@@ -155,5 +218,5 @@ ${p.html}
   }), 'utf8');
 }
 
-console.log(`生成完成：${posts.length} 篇文章 -> docs/`);
+console.log(`生成完成：${PROJECTS.length} 个项目 / ${posts.length} 篇文章 -> docs/`);
 for (const p of posts) console.log(`  posts/${p.slug}.html  ${p.title}`);
