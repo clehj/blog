@@ -19,7 +19,7 @@ const SITE = {
   title: 'clehj',
   subtitle: '项目 · 文章 · 联系',
   author: 'clehj',
-  intro: '写代码、做工具、偶尔折腾 Minecraft 和服务器的普通人。下面是我做过的东西。',
+  intro: '一段介绍。',
 };
 
 const CONTACTS = [
