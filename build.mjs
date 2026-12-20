@@ -228,7 +228,7 @@ function page({ title, content, depth = 0, script = '' }) {
   <a class="sub" href="${up}projects.html">全部项目</a>
 </header>
 ${content}
-<footer class="site">${esc(SITE.author)} · 用 Markdown 写的，没有花里胡哨的东西</footer>
+<footer class="site">${esc(SITE.author)} · vanitas vanitatum et omnia vanitas</footer>
 </div>
 ${script}
 </body>
